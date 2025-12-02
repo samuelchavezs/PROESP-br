@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trabalho de IHM - Protótipo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Avaliação PROESP-Br</h1>
+            <p>Preencha os dados abaixo</p>
+
+        </header>
+
+        <form id="checkoutForm" novalidate>
+            <fieldset class="grupo-dados">
+                <legend>1. Identificação e Triagem</legend>
+
+                <div class="input-group">
+                    <label for="nome">Nome Completo</label>
+                    <input type="text" id="nome" required>
+                    <span class="feedback-msg" id="msg-nome"></span>
+                </div>
+
+                <div class="input-group">
+                    <br>
+                    <label for="nascimento">Data de Nascimento</label>
+                    <input type="date" id="nascimento" placeholder="25/12/2001" required>
+                    <span class="feedback-msg" id="msg-nascimento"></span>
+                </div>
+
+                         <div class="input-group">
+                    <br>
+                    <label>Sexo Biológico:</label>
+                    <label class="radio-label">
+                        <input type="radio" name="sexo" value="MASC">
+                        <span>Masculino</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="sexo" value="FEM">
+                        <span>Feminino</span>
+                    </label>
+                    <span class="feedback-msg" id="msg-sexo"></span>
+                </div>
+
+                <div class="input-group">
+                    <label for="escola">Nome da Escola/Turma</label>
+                    <input type="text" id="escola" placeholder="IFTO Campus Araguaína/ 3° ano A (info)" required>
+                    <span class="feedback-msg" id="msg-escola"></span>
+                </div>
+
+                              <div class="input-group">
+                    <br>
+                    <label>Você sente dores no peito ao se exercitar?:</label>
+                    <label class="radio-label">
+                        <input type="radio" name="dor" value="SIM">
+                        <span>Sim</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="dor" value="NÃO">
+                        <span>Não</span>
+                    </label>
+                    <br>
+
+                    <label>Você apresenta desequilíbrio devido a tontura e/ou perda de consciência?:</label>
+                    <label class="radio-label">
+                        <input type="radio" name="tont" value="SIM">
+                        <span>Sim</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="tont" value="NÃO">
+                        <span>Não</span>
+                    </label>
+                    <span class="feedback-msg" id="msg-escolha"></span>
+                </div>
+            </fieldset>
+
+            <div class="actions">
+                <button type="submit" class="btn-primario">Confirmar</button>
+            </div>
+        </form>
+
+
+     <!-- class="hidden" -->
+        <form id="antropometria" class="hidden" >
+            <fieldset class="grupo-dados">
+                <legend>2. Antropometria</legend>
+                <div class="input-group">
+                    <label for="peso">Peso (kg)</label>
+                    <input type="number" step="0.1" id="peso" >
+                    <span class="feedback-msg" id="msg-peso"></span>
+                </div>
+                
+                <div class="input-group">
+                    <label for="altura">Altura (cm)</label>
+                    <input type="number" step="0.1" id="altura" >
+                    <span class="feedback-msg" id="msg-altura"></span>
+                </div> 
+
+                 <div class="input-group">
+                    <label for="envergadura">Envergadura (cm)</label>
+                    <input type="number" step="0.1" id="envergadura" >
+                    <span class="feedback-msg" id="msg-envergadura"></span>
+                </div>
+
+                <div class="input-group imc-group">
+                    <label for="imc">IMC (kg/m²)</label>
+                    <output id="imc" aria-readonly="true">——</output>
+                    <span class="feedback-msg" id="msg-imc"></span>
+                    <div id="imc-comment" class="imc-comment" aria-live="polite"></div>
+                </div>
+
+                <div class="input-group">
+                    <button type="button" id="btn-calc" class="btn-secundario">Calcular</button>
+                </div>
+
+            </fieldset>
+            <div class="actions">
+                <button type="button" class="btn-secundario" onclick="voltarForm1()">Voltar</button>
+                <button type="submit" class="btn-primario">Confirmar</button>
+            </div>
+        </form>
+
+<!-- class="hidden" -->
+ <form id="form3" class="hidden">
+            <fieldset class="grupo-dados">
+                <legend>3. Testes Motores</legend>
+
+                <div class="input-group">
+                    <label for="flex">Banco de Wells (flexibilidade)</label>
+                    <input type="number" step="0.1" id="flex" placeholder="cm" >
+                    <span class="feedback-msg" id="msg-flex"></span>
+                </div>
+
+                                <div class="input-group">
+                    <label for="abs">Abdominais (resistência muscular)</label>
+                    <input type="number" step="1" id="abs" placeholder="repetições em 1 min" >
+                    <span class="feedback-msg" id="msg-abs"></span>
+                </div>
+
+<br>
+                   <div class="input-group">
+                    <label for="membros">Potência dos membros:</label>
+
+                    <div class="sub-group">
+                        <label for="super" class="sub-label">(superiores) Arremesso de medicineball</label>
+                        <input type="number" step="0.01" id="super" placeholder="m" >
+                        <span class="feedback-msg" id="msg-super"></span>
+                    </div>
+
+                    <div class="sub-group">
+                        <label for="infer" class="sub-label">(inferiores) Salto horizontal</label>
+                        <input type="number" step="0.1" id="infer" placeholder="cm" >
+                        <span class="feedback-msg" id="msg-infer"></span>
+                    </div>
+
+                    <span class="feedback-msg" id="msg-membros"></span>
+                </div>
+
+                    <div class="input-group">
+                    <label for="corrida">Corrida de 20 metros (velocidade)</label>
+                    <input type="number" step="0.01" id="corrida" placeholder="segundos para completar" >
+                    <span class="feedback-msg" id="msg-corrida"></span>
+                </div>
+
+                    <div class="input-group">
+                    <label for="quadro">Teste do quadrado (agilidade)</label>
+                    <input type="number" step="0.01" id="quadro" placeholder="segundos para completar" >
+                    <span class="feedback-msg" id="msg-quadro"></span>
+                </div>
+
+                     <div class="input-group">
+                    <label for="caminha">Corrida de 6 minutos (resistência aeróbica)</label>
+                    <input type="number" step="1" id="caminha" placeholder="metros corridos" >
+                    <span class="feedback-msg" id="msg-caminha"></span>
+                </div>
+
+
+                
+                <!-- 
+                                <div class="input-group">
+                    <label for="super"> (superiores) Aremesso de medicineball</label>
+                    <input type="number" step="0.1" id="super" placeholder="m" required>
+                    <span class="feedback-msg" id="msg-super"></span>
+                </div>
+
+                <div class="input-group">
+                    <label for="infer">(inferiores) Salto horizontal</label>
+                    <input type="number" step="0.1" id="infer" placeholder="cm" required>
+                    <span class="feedback-msg" id="msg-infer"></span>
+                </div>
+               -->
+
+
+
+                
+
+  <!--              <div class="input-group">
+                    <label for="classificacao">Classificação IMC</label>
+                    <input type="text" id="classificacao" readonly>
+                    <span class="feedback-msg" id="msg-classificacao"></span>
+                </div>
+                                 -->
+   
+
+            </fieldset>
+
+            <div class="actions">
+                <button type="button" class="btn-secundario" onclick="voltarForm2()">Voltar</button>
+                <button type="submit" class="btn-primario">Finalizar</button>
+            </div>
+        </form>
+
+        <div id="feedback-global" class="feedback-card hidden"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
