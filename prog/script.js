@@ -1,4 +1,3 @@
-// Seleção de Elementos do DOM
 const form = document.getElementById("checkoutForm");
 const form2 = document.getElementById("antropometria");
 const form3 = document.getElementById("form3");
@@ -127,10 +126,6 @@ form3.addEventListener("submit", function (event) {
     mostrarFeedback("Avaliação finalizada com sucesso!", "sucesso");
     // Here you can send data to a server or process it
 });
-
-// IHM - PREVENÇÃO DE ERROS (Shneiderman):
-// Validar assim que o usuário sai do campo (evento 'blur'),
-// em vez de esperar ele clicar em enviar e se frustrar.
 nomeInput.addEventListener("blur", function () {
     validarNome();
 });
@@ -215,19 +210,6 @@ const msgNome = document.getElementById("msg-nome");
     form.classList.add("hidden");
     if (form2) form2.classList.remove("hidden");
 });
-    // IHM - FEEDBACK INFORMATIVO:
-    // Validar tudo antes de prosseguir
-  /*  const nomeValido = validarNome();
-
-if (nomeValido) {
-        // Ir para formulário 2
-        form.classList.add("hidden");
-        form2.classList.remove("hidden");
-    } else {
-        mostrarFeedback("Verifique os campos em vermelho.", "erro");
-    }
-});
-*/
 
 function voltarForm2() {
     if (form3) form3.classList.add("hidden");
@@ -419,26 +401,3 @@ if (form2) {
         if (classificacao && imcOutput) classificacao.value = imcOutput.textContent || "";
     });
 }
-
-/* Função Utilitária para Feedback Global
-function mostrarFeedback(mensagem, tipo) {
-    feedbackGlobal.innerText = mensagem;
-    feedbackGlobal.classList.remove("hidden");
-
-    // Cores baseadas em percepção (Verde = Bom, Vermelho = Ruim)
-    if (tipo === "sucesso") {
-        feedbackGlobal.style.backgroundColor = "#d4edda";
-        feedbackGlobal.style.color = "#155724";
-        feedbackGlobal.style.border = "1px solid #c3e6cb";
-    } else {
-        feedbackGlobal.style.backgroundColor = "#f8d7da";
-        feedbackGlobal.style.color = "#721c24";
-        feedbackGlobal.style.border = "1px solid #f5c6cb";
-    }
-
-    feedbackGlobal.style.padding = "15px";
-    feedbackGlobal.style.marginTop = "20px";
-    feedbackGlobal.style.borderRadius = "5px";
-    feedbackGlobal.style.textAlign = "center";
-}
-*/

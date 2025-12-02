@@ -17,8 +17,7 @@ body {
     box-shadow: 0 4px 10px rgba(0,0,0,0.1);
 }
 
-/* IHM - GESTALT:
-   Espaçamento generoso cria agrupamento claro sem precisar de muitas linhas. */
+
 .grupo-dados {
     border: 1px solid #ddd;
     border-radius: 5px;
@@ -32,8 +31,7 @@ body {
     flex-direction: column;
 }
 
-/* IHM - LEI DE FITTS:
-   Labels e Inputs com altura suficiente para facilitar o clique/toque. */
+
 label {
     margin-bottom: 5px;
     font-weight: bold;
@@ -48,8 +46,6 @@ input {
     font-size: 16px;
 }
 
-/* IHM - PERCEPÇÃO DE CORES E FEEDBACK:
-   Cores semânticas para foco. */
 input:focus {
     border-color: #007bff;
     outline: none;
